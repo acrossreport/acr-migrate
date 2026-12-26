@@ -1,6 +1,6 @@
 # ACR Migrate
 
-ACR Migrate は、帳票定義ファイルを [ACR (Across Report Renderer)](https://acrossreport.com) のデザイン定義(`<名前>.template.json`)に変換します。Windows(x64とARM64)とLinux(ARM64)で使えます。
+ACR Migrate は、帳票定義ファイルを [ACR (Across Report Renderer)](https://acrossreport.com) のデザイン定義(`<名前>.template.json`)に変換します。Windows(x64とARM64)とLinux(x64とARM64)で使えます。
 
 | 変換元 | 拡張子 |
 |---|---|
@@ -13,11 +13,11 @@ ACR Migrate は、帳票定義ファイルを [ACR (Across Report Renderer)](htt
 
 ## ダウンロード
 
-[Releases](../../releases) から、お使いのPCに合うZIPをダウンロードして展開してください。`acr-migrate-windows-x64.zip`(Intel / AMD)または `acr-migrate-windows-arm64.zip`(ARM64)です。ARM64のLinuxでは `acr-migrate-linux-arm64.zip` を使います(glibc 2.34 以降)。インストールは不要です。
+[Releases](../../releases) から、お使いのPCに合うZIPをダウンロードして展開してください。`acr-migrate-windows-x64.zip`(Intel / AMD)または `acr-migrate-windows-arm64.zip`(ARM64)です。Linuxでは `acr-migrate-linux-x64.zip`(x64)または `acr-migrate-linux-arm64.zip`(ARM64、glibc 2.34 以降)を使います。インストールは不要です。
 
 ## 使い方
 
-以下の例はx64版のファイル名です。Windows ARM64版は `acr-migrate-windows-arm64`、Linux版は `./acr-migrate-linux-arm64` に読み替えてください。
+以下の例はx64版のファイル名です。Windows ARM64版は `acr-migrate-windows-arm64`、Linux版は `./acr-migrate-linux-x64`(x64)または `./acr-migrate-linux-arm64`(ARM64)に読み替えてください。
 
 ```
 acr-migrate-windows-x64 Report.rpx
