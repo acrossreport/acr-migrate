@@ -1,78 +1,43 @@
 # ACR Migrate
 
-ActiveReports (RPX) および Microsoft RDL/RDLC のレポート定義ファイルを、[ACR (Across Report Renderer)](https://acrossreport.com) のレポート定義ファイル(`.acr`)に変換するツール集です。
+`acr-migrate.exe` は、帳票定義ファイルを [ACR (Across Report Renderer)](https://acrossreport.com) のデザイン定義(`<名前>.template.json`)に変換します。Windows(x64)専用です。
 
-対応する2つの変換ツールを、Windows 版バイナリとして配布しています。
-
-| ツール | 変換元 | 精度 |
-|--------|--------|------|
-| `rpx2json.exe` | ActiveReports の `.rpx` | 高精度(絶対座標のため、位置調整はほぼ不要) |
-| `rdl2json.exe` | Microsoft RDL / RDLC の `.rdlc` | ベストエフォート(表形式の要素は推定座標。ACR Designer での位置調整が前提) |
-
-いずれも無償・再配布自由です。ソースコードは非公開ですが、実行・配布に制限はありません。
-
----
-
-## 対応環境
-
-Windows のみ(x64)。変換元となる ActiveReports Designer / RDL デザイナー自体が Windows 版のみのため、当面 Windows 以外の対応予定はありません。
-
----
+| 変換元 | 拡張子 |
+|---|---|
+| ActiveReports | `.rpx` |
+| Crystal Reports | `.rpt` |
+| Microsoft RDL / RDLC / RDLX | `.rdl` `.rdlc` `.rdlx` |
+| JasperReports | `.jrxml` |
+| FastReport | `.frx` |
+| DevExpress XtraReports (XML) | `.repx` |
 
 ## ダウンロード
 
-[Releases](../../releases) から、最新版の zip をダウンロードしてください。展開するだけで使えます。インストール作業は不要です。
-
----
+[Releases](../../releases) から `acr-migrate.exe` をダウンロードしてください。インストールは不要です。
 
 ## 使い方
 
-### rpx2json.exe(ActiveReports RPX から変換)
-
 ```
-rpx2json.exe 入力ファイル.rpx
-```
-
-同じフォルダに、同名の `.acr` ファイルが作成されます。
-
-```
-rpx2json.exe Report.rpx
-# → Report.acr が作成されます
+acr-migrate Report.rpx
+acr-migrate C:\reports -o C:\output
 ```
 
-RPX はセクション内で絶対座標を持つ形式のため、変換後の位置調整はほとんど必要ありません。
+ファイルかフォルダを1つ以上指定します。結果は変換元と同じ場所、または `-o` で指定したフォルダに作ります。ACR の定義でない `.template.json` は上書きしません。
 
-### rdl2json.exe(Microsoft RDL/RDLC から変換)
+## 制限
 
-```
-rdl2json.exe 入力ファイル.rdlc
-```
+RPT の読み取りは実験段階で、[rpt-rs](https://github.com/blasvicco/rpt-rs)(非公式、MPL-2.0。SAP のソフトは不要)を使っています。グラフ、クロス集計、サブレポートの中身、画像の中身は変換できません。数式・集計は名前だけを移します。日本語の RPT は未確認です。
 
-同じフォルダに、同名の `.acr` ファイルが作成されます。
+変換はベストエフォートです。対応していない部品(グラフ、サブレポート、バーコードなど)や読めない式は、注意として表示します。表の位置は推定になることがあります。結果は ACR Designer で確認・調整してください。
 
-```
-rdl2json.exe report.rdlc
-# → report.acr が作成されます
-```
+## サポート
 
-RDL は表形式(Tablix)の座標を実行時に解決する形式のため、変換後のファイルには推定座標である旨のマーカーが付きます。**ACR Designer で開き、レイアウトを確認・調整してください。** また、Subreport(サブレポート)は現在対応していません。
-
----
-
-## 変換後のファイルを開くには
-
-変換で作成された `.acr` ファイルは、[ACR Designer](https://acrossreport.com) で開いて、印刷・PDF出力・レイアウト調整ができます。ACR Designer をお持ちでない場合は、[acrossreport.com](https://acrossreport.com) からダウンロードしてください。
-
----
-
-## サポートについて
-
-無償でご利用いただけますが、動作保証やサポートはございません。移行作業でのご支援(変換後のレイアウト調整、大量データの一括移行など)をご希望の場合は、個別にサポート契約を承っております。お問い合わせは across.support@gmail.com まで。
-
----
+無償で提供し、動作保証やサポートはありません。移行作業の有償支援は across.support@gmail.com へお問い合わせください。
 
 ## ライセンス
 
 Copyright (C) 2026 Across Systems Corporation.
 
-本ツールの実行・配布は自由に行っていただけます。逆コンパイル・改変は禁止します。詳細は同梱の LICENSE.txt をご覧ください。
+実行・再配布は自由です。逆コンパイル・改変は禁止します。LICENSE.txt をご覧ください。
+
+製品名は各社の商標です。本ツールは各社と提携しておらず、承認も受けていません。

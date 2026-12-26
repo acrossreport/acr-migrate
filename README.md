@@ -1,78 +1,43 @@
 # ACR Migrate
 
-A set of tools that convert ActiveReports (RPX) and Microsoft RDL/RDLC report definition files into [ACR (Across Report Renderer)](https://acrossreport.com) report definition files (`.acr`).
+`acr-migrate.exe` converts report definition files into [ACR (Across Report Renderer)](https://acrossreport.com) design definitions (`<name>.template.json`). Windows (x64) only.
 
-Two converters are provided as Windows binaries.
-
-| Tool | Converts from | Accuracy |
-|------|----------------|----------|
-| `rpx2json.exe` | ActiveReports `.rpx` | High-fidelity (absolute coordinates — little to no position adjustment needed) |
-| `rdl2json.exe` | Microsoft RDL / RDLC `.rdlc` | Best-effort (table-like elements use estimated coordinates; layout review in ACR Designer is expected) |
-
-Both tools are free to use and redistribute. The source code is not published, but execution and redistribution are unrestricted.
-
----
-
-## Supported platform
-
-Windows only (x64). Since ActiveReports Designer and RDL designers themselves are Windows-only, there are no current plans to support other platforms.
-
----
+| Source | Extension |
+|---|---|
+| ActiveReports | `.rpx` |
+| Crystal Reports | `.rpt` |
+| Microsoft RDL / RDLC / RDLX | `.rdl` `.rdlc` `.rdlx` |
+| JasperReports | `.jrxml` |
+| FastReport | `.frx` |
+| DevExpress XtraReports (XML) | `.repx` |
 
 ## Download
 
-Download the latest zip from [Releases](../../releases). No installation is required — just extract and run.
-
----
+Download `acr-migrate.exe` from [Releases](../../releases). No installation is required.
 
 ## Usage
 
-### rpx2json.exe (from ActiveReports RPX)
-
 ```
-rpx2json.exe input.rpx
-```
-
-Creates a `.acr` file with the same name, in the same folder.
-
-```
-rpx2json.exe Report.rpx
-# → Report.acr is created
+acr-migrate Report.rpx
+acr-migrate C:\reports -o C:\output
 ```
 
-Because RPX sections use absolute coordinates, little to no position adjustment is needed after conversion.
+Give one or more files or folders. Each result is written next to its source, or into the folder given with `-o`. A `.template.json` file that is not an ACR definition is never overwritten. Messages are shown in Japanese.
 
-### rdl2json.exe (from Microsoft RDL/RDLC)
+## Limitations
 
-```
-rdl2json.exe input.rdlc
-```
+RPT reading is experimental and uses [rpt-rs](https://github.com/blasvicco/rpt-rs) (unofficial, MPL-2.0; no SAP software is required). Charts, cross-tabs, subreport contents and image contents are not converted, and formulas and summaries are copied by name only. Japanese RPT files have not been tested.
 
-Creates a `.acr` file with the same name, in the same folder.
-
-```
-rdl2json.exe report.rdlc
-# → report.acr is created
-```
-
-Because RDL resolves table-like (Tablix) layout at render time, the converted file is marked as having estimated coordinates for those elements. **Open the result in ACR Designer to review and adjust the layout.** Subreports are not currently supported.
-
----
-
-## Opening the converted file
-
-The resulting `.acr` file can be opened in [ACR Designer](https://acrossreport.com) for printing, PDF export, and layout adjustment. If you don't have ACR Designer, download it from [acrossreport.com](https://acrossreport.com).
-
----
+Conversion is best-effort. Unsupported items (charts, subreports, barcodes and the like) and unreadable expressions are reported as notes. Table positions may be estimated. Check and adjust the result in ACR Designer.
 
 ## Support
 
-These tools are provided free of charge with no warranty or support obligation. If you need assistance with migration work (layout adjustment after conversion, bulk migration of many files, etc.), paid support is available on request. Contact: across.support@gmail.com
-
----
+Provided free of charge with no warranty or support obligation. Paid migration support is available on request: across.support@gmail.com
 
 ## License
 
 Copyright (C) 2026 Across Systems Corporation.
 
-Free to run and redistribute. Decompilation and modification are prohibited. See the included LICENSE.txt for details.
+Free to run and redistribute. Decompilation and modification are prohibited. See LICENSE.txt.
+
+Product names are trademarks of their respective owners. This tool is not affiliated with or endorsed by them.

@@ -1,78 +1,43 @@
 # ACR Migrate
 
-Un ensemble d'outils qui convertissent les fichiers de définition de rapport ActiveReports (RPX) et Microsoft RDL/RDLC vers le format de définition de rapport [ACR (Across Report Renderer)](https://acrossreport.com) (`.acr`).
+`acr-migrate.exe` convertit des définitions de rapports en définitions de conception [ACR (Across Report Renderer)](https://acrossreport.com) (`<nom>.template.json`). Windows (x64) uniquement.
 
-Deux convertisseurs sont fournis sous forme de binaires Windows.
-
-| Outil | Convertit depuis | Précision |
-|-------|-------------------|-----------|
-| `rpx2json.exe` | ActiveReports `.rpx` | Haute fidélité (coordonnées absolues — peu ou pas d'ajustement de position nécessaire) |
-| `rdl2json.exe` | Microsoft RDL / RDLC `.rdlc` | Meilleur effort (les éléments de type tableau utilisent des coordonnées estimées ; une vérification de la mise en page dans ACR Designer est attendue) |
-
-Les deux outils sont gratuits, y compris pour la redistribution. Le code source n'est pas publié, mais l'exécution et la redistribution ne sont soumises à aucune restriction.
-
----
-
-## Plateforme prise en charge
-
-Windows uniquement (x64). ActiveReports Designer et les concepteurs RDL n'existant eux-mêmes que sous Windows, aucune prise en charge d'autres plateformes n'est prévue pour l'instant.
-
----
+| Source | Extension |
+|---|---|
+| ActiveReports | `.rpx` |
+| Crystal Reports | `.rpt` |
+| Microsoft RDL / RDLC / RDLX | `.rdl` `.rdlc` `.rdlx` |
+| JasperReports | `.jrxml` |
+| FastReport | `.frx` |
+| DevExpress XtraReports (XML) | `.repx` |
 
 ## Téléchargement
 
-Téléchargez la dernière archive zip depuis les [Releases](../../releases). Aucune installation n'est nécessaire — il suffit de l'extraire et de l'exécuter.
-
----
+Téléchargez `acr-migrate.exe` depuis les [Releases](../../releases). Aucune installation n’est nécessaire.
 
 ## Utilisation
 
-### rpx2json.exe (depuis ActiveReports RPX)
-
 ```
-rpx2json.exe fichier.rpx
-```
-
-Crée un fichier `.acr` de même nom, dans le même dossier.
-
-```
-rpx2json.exe Report.rpx
-# → Report.acr est créé
+acr-migrate Report.rpx
+acr-migrate C:\reports -o C:\output
 ```
 
-Les sections RPX utilisant des coordonnées absolues, peu ou pas d'ajustement de position n'est nécessaire après la conversion.
+Indiquez un ou plusieurs fichiers ou dossiers. Chaque résultat est écrit à côté de sa source, ou dans le dossier indiqué avec `-o`. Un fichier `.template.json` qui n’est pas une définition ACR n’est jamais écrasé. Les messages sont affichés en japonais.
 
-### rdl2json.exe (depuis Microsoft RDL/RDLC)
+## Limites
 
-```
-rdl2json.exe fichier.rdlc
-```
+La lecture des fichiers RPT est expérimentale et utilise [rpt-rs](https://github.com/blasvicco/rpt-rs) (non officiel, MPL-2.0 ; aucun logiciel SAP n’est requis). Les graphiques, tableaux croisés, contenus des sous-rapports et des images ne sont pas convertis ; les formules et les totaux sont repris par leur nom seulement. Les fichiers RPT en japonais n’ont pas été testés.
 
-Crée un fichier `.acr` de même nom, dans le même dossier.
+La conversion est faite au mieux. Les éléments non pris en charge (graphiques, sous-rapports, codes-barres, etc.) et les expressions illisibles sont signalés. La position des tableaux peut être estimée. Vérifiez et ajustez le résultat dans ACR Designer.
 
-```
-rdl2json.exe report.rdlc
-# → report.acr est créé
-```
+## Assistance
 
-RDL résolvant la mise en page des tableaux (Tablix) au moment du rendu, le fichier converti indique des coordonnées estimées pour ces éléments. **Ouvrez le résultat dans ACR Designer pour vérifier et ajuster la mise en page.** Les sous-rapports (Subreport) ne sont pas pris en charge actuellement.
-
----
-
-## Ouvrir le fichier converti
-
-Le fichier `.acr` obtenu peut être ouvert dans [ACR Designer](https://acrossreport.com) pour l'impression, l'export PDF et l'ajustement de la mise en page. Si vous ne disposez pas d'ACR Designer, téléchargez-le depuis [acrossreport.com](https://acrossreport.com).
-
----
-
-## Support
-
-Ces outils sont fournis gratuitement, sans garantie ni obligation de support. Si vous avez besoin d'aide pour la migration (ajustement de la mise en page après conversion, migration en masse de nombreux fichiers, etc.), un support payant est disponible sur demande. Contact : across.support@gmail.com
-
----
+Fourni gratuitement, sans garantie ni obligation d’assistance. Une assistance payante à la migration est disponible sur demande : across.support@gmail.com
 
 ## Licence
 
 Copyright (C) 2026 Across Systems Corporation.
 
-Exécution et redistribution libres. Décompilation et modification interdites. Voir le fichier LICENSE.txt fourni pour plus de détails.
+Exécution et redistribution libres. La décompilation et la modification sont interdites. Voir LICENSE.txt.
+
+Les noms de produits sont des marques de leurs propriétaires respectifs. Cet outil n’est ni affilié à eux ni approuvé par eux.

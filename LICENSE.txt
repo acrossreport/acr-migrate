@@ -3,7 +3,7 @@ ACR Migrate Software License
 Copyright (c) Across Systems Corporation. All rights reserved.
 
 This license governs the use of ACR Migrate ("the Software", comprising
-rpx2json.exe and rdl2json.exe) distributed in binary form through
+acr-migrate.exe) distributed in binary form through
 https://github.com/acrossreport/acr-migrate.
 
 1. Grant of Use
@@ -41,6 +41,12 @@ https://github.com/acrossreport/acr-migrate.
    The Software is provided without support. Support may be provided
    separately upon request, under terms agreed on a case-by-case basis.
 
+Third-party component
+   The Software includes rpt-rs, used unmodified under the Mozilla Public
+   License 2.0 (https://mozilla.org/MPL/2.0/). Its source code is available at
+   https://github.com/blasvicco/rpt-rs (commit eb3ac94a128c67e4889b320fb55e735c75dcbbfd).
+   Sections 2 and 3 above do not limit your rights in that component.
+
 Contact: across.support@gmail.com
 
 --------------------------------------------------------------------------
@@ -50,7 +56,7 @@ ACR Migrate ソフトウェア使用許諾
 Copyright (c) Across Systems Corporation. All rights reserved.
 
 本許諾は、https://github.com/acrossreport/acr-migrate で配布する
-ACR Migrate（rpx2json.exe、rdl2json.exe。以下「本ソフトウェア」）の
+ACR Migrate（acr-migrate.exe。以下「本ソフトウェア」）の
 バイナリの利用条件を定めるものです。
 
 1. 利用の許諾
@@ -84,6 +90,12 @@ ACR Migrate（rpx2json.exe、rdl2json.exe。以下「本ソフトウェア」）
 8. サポート
    本ソフトウェアにはサポートは含まれません。サポートをご希望の場合は、
    個別にご相談ください。
+
+第三者の部品
+   本ソフトウェアは、rpt-rs を改変せずに Mozilla Public License 2.0
+   (https://mozilla.org/MPL/2.0/)の下で利用しています。ソースコードは
+   https://github.com/blasvicco/rpt-rs (commit eb3ac94a128c67e4889b320fb55e735c75dcbbfd) から入手できます。
+   上記 2 と 3 は、この部品についての利用者の権利を制限しません。
 
 お問い合わせ：across.support@gmail.com
 
