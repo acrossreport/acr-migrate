@@ -1,6 +1,6 @@
 # ACR Migrate
 
-`acr-migrate-windows-x64.exe` converts report definition files into [ACR (Across Report Renderer)](https://acrossreport.com) design definitions (`<name>.template.json`). Windows (x64) only.
+ACR Migrate converts report definition files into [ACR (Across Report Renderer)](https://acrossreport.com) design definitions (`<name>.template.json`). Windows only (x64 and ARM64).
 
 | Source | Extension |
 |---|---|
@@ -13,9 +13,11 @@
 
 ## Download
 
-Download `acr-migrate-windows-x64.zip` from [Releases](../../releases) and extract it. No installation is required.
+Download the ZIP for your PC from [Releases](../../releases) and extract it: `acr-migrate-windows-x64.zip` (Intel / AMD) or `acr-migrate-windows-arm64.zip` (ARM64). No installation is required.
 
 ## Usage
+
+The examples use the x64 file name. On ARM64, use `acr-migrate-windows-arm64`.
 
 ```
 acr-migrate-windows-x64 Report.rpx

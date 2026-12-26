@@ -1,6 +1,6 @@
 # ACR Migrate
 
-`acr-migrate-windows-x64.exe` は、帳票定義ファイルを [ACR (Across Report Renderer)](https://acrossreport.com) のデザイン定義(`<名前>.template.json`)に変換します。Windows(x64)専用です。
+ACR Migrate は、帳票定義ファイルを [ACR (Across Report Renderer)](https://acrossreport.com) のデザイン定義(`<名前>.template.json`)に変換します。Windows専用です(x64とARM64)。
 
 | 変換元 | 拡張子 |
 |---|---|
@@ -13,9 +13,11 @@
 
 ## ダウンロード
 
-[Releases](../../releases) から `acr-migrate-windows-x64.zip` をダウンロードして展開してください。インストールは不要です。
+[Releases](../../releases) から、お使いのPCに合うZIPをダウンロードして展開してください。`acr-migrate-windows-x64.zip`(Intel / AMD)または `acr-migrate-windows-arm64.zip`(ARM64)です。インストールは不要です。
 
 ## 使い方
+
+以下の例はx64版のファイル名です。ARM64版は `acr-migrate-windows-arm64` に読み替えてください。
 
 ```
 acr-migrate-windows-x64 Report.rpx
