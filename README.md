@@ -13,7 +13,7 @@
 
 ## Download
 
-Download `acr-migrate-windows-x64.exe` from [Releases](../../releases). No installation is required.
+Download `acr-migrate-windows-x64.zip` from [Releases](../../releases) and extract it. No installation is required.
 
 ## Usage
 

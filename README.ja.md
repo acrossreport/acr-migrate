@@ -13,7 +13,7 @@
 
 ## ダウンロード
 
-[Releases](../../releases) から `acr-migrate-windows-x64.exe` をダウンロードしてください。インストールは不要です。
+[Releases](../../releases) から `acr-migrate-windows-x64.zip` をダウンロードして展開してください。インストールは不要です。
 
 ## 使い方
 
