@@ -1,6 +1,6 @@
 # ACR Migrate
 
-ACR Migrate converts report definition files into [ACR (Across Report Renderer)](https://acrossreport.com) design definitions (`<name>.template.json`). Windows (x64 and ARM64) and Linux (x64 and ARM64).
+ACR Migrate converts report definition files into [ACR (Across Report Renderer)](https://acrossreport.com) design definitions (`<name>.template.json`). Windows (x64 and ARM64), macOS (Apple Silicon and Intel) and Linux (x64 and ARM64).
 
 | Source | Extension |
 |---|---|
@@ -13,11 +13,11 @@ ACR Migrate converts report definition files into [ACR (Across Report Renderer)]
 
 ## Download
 
-Download the ZIP for your PC from [Releases](../../releases) and extract it: `acr-migrate-windows-x64.zip` (Intel / AMD) or `acr-migrate-windows-arm64.zip` (ARM64). For Linux, use `acr-migrate-linux-x64.zip` (x64) or `acr-migrate-linux-arm64.zip` (ARM64, glibc 2.34 or later). No installation is required.
+Download the ZIP for your PC from [Releases](../../releases) and extract it: `acr-migrate-windows-x64.zip` (Intel / AMD) or `acr-migrate-windows-arm64.zip` (ARM64). For Linux, use `acr-migrate-linux-x64.zip` (x64) or `acr-migrate-linux-arm64.zip` (ARM64, glibc 2.34 or later). For macOS, use `acr-migrate-macos-arm64.zip` (Apple Silicon) or `acr-migrate-macos-x64.zip` (Intel). No installation is required.
 
 ## Usage
 
-The examples use the x64 file name. On Windows ARM64, use `acr-migrate-windows-arm64`. On Linux, use `./acr-migrate-linux-x64` (x64) or `./acr-migrate-linux-arm64` (ARM64).
+The examples use the x64 file name. On Windows ARM64, use `acr-migrate-windows-arm64`. On Linux, use `./acr-migrate-linux-x64` (x64) or `./acr-migrate-linux-arm64` (ARM64). On macOS, use `./acr-migrate-macos-arm64` (Apple Silicon) or `./acr-migrate-macos-x64` (Intel). The macOS files are signed and notarized; an internet connection may be needed the first time you run them.
 
 ```
 acr-migrate-windows-x64 Report.rpx
