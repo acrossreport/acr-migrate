@@ -1,0 +1,43 @@
+# ACR Migrate
+
+`acr-migrate.exe` converts report definition files into [ACR (Across Report Renderer)](https://acrossreport.com) design definitions (`<name>.template.json`). Windows (x64) only.
+
+| Source | Extension |
+|---|---|
+| ActiveReports | `.rpx` |
+| Crystal Reports | `.rpt` |
+| Microsoft RDL / RDLC / RDLX | `.rdl` `.rdlc` `.rdlx` |
+| JasperReports | `.jrxml` |
+| FastReport | `.frx` |
+| DevExpress XtraReports (XML) | `.repx` |
+
+## Download
+
+Download `acr-migrate.exe` from [Releases](../../releases). No installation is required.
+
+## Usage
+
+```
+acr-migrate Report.rpx
+acr-migrate C:\reports -o C:\output
+```
+
+Give one or more files or folders. Each result is written next to its source, or into the folder given with `-o`. A `.template.json` file that is not an ACR definition is never overwritten. Messages are shown in Japanese.
+
+## Limitations
+
+RPT reading is experimental and uses [rpt-rs](https://github.com/blasvicco/rpt-rs) (unofficial, MPL-2.0; no SAP software is required). Charts, cross-tabs, subreport contents and image contents are not converted, and formulas and summaries are copied by name only. Japanese RPT files have not been tested.
+
+Conversion is best-effort. Unsupported items (charts, subreports, barcodes and the like) and unreadable expressions are reported as notes. Table positions may be estimated. Check and adjust the result in ACR Designer.
+
+## Support
+
+Provided free of charge with no warranty or support obligation. Paid migration support is available on request: across.support@gmail.com
+
+## License
+
+Copyright (C) 2026 Across Systems Corporation.
+
+Free to run and redistribute. Decompilation and modification are prohibited. See LICENSE.txt.
+
+Product names are trademarks of their respective owners. This tool is not affiliated with or endorsed by them.

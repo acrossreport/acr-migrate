@@ -1,0 +1,43 @@
+# ACR Migrate
+
+`acr-migrate.exe` は、帳票定義ファイルを [ACR (Across Report Renderer)](https://acrossreport.com) のデザイン定義(`<名前>.template.json`)に変換します。Windows(x64)専用です。
+
+| 変換元 | 拡張子 |
+|---|---|
+| ActiveReports | `.rpx` |
+| Crystal Reports | `.rpt` |
+| Microsoft RDL / RDLC / RDLX | `.rdl` `.rdlc` `.rdlx` |
+| JasperReports | `.jrxml` |
+| FastReport | `.frx` |
+| DevExpress XtraReports (XML) | `.repx` |
+
+## ダウンロード
+
+[Releases](../../releases) から `acr-migrate.exe` をダウンロードしてください。インストールは不要です。
+
+## 使い方
+
+```
+acr-migrate Report.rpx
+acr-migrate C:\reports -o C:\output
+```
+
+ファイルかフォルダを1つ以上指定します。結果は変換元と同じ場所、または `-o` で指定したフォルダに作ります。ACR の定義でない `.template.json` は上書きしません。
+
+## 制限
+
+RPT の読み取りは実験段階で、[rpt-rs](https://github.com/blasvicco/rpt-rs)(非公式、MPL-2.0。SAP のソフトは不要)を使っています。グラフ、クロス集計、サブレポートの中身、画像の中身は変換できません。数式・集計は名前だけを移します。日本語の RPT は未確認です。
+
+変換はベストエフォートです。対応していない部品(グラフ、サブレポート、バーコードなど)や読めない式は、注意として表示します。表の位置は推定になることがあります。結果は ACR Designer で確認・調整してください。
+
+## サポート
+
+無償で提供し、動作保証やサポートはありません。移行作業の有償支援は across.support@gmail.com へお問い合わせください。
+
+## ライセンス
+
+Copyright (C) 2026 Across Systems Corporation.
+
+実行・再配布は自由です。逆コンパイル・改変は禁止します。LICENSE.txt をご覧ください。
+
+製品名は各社の商標です。本ツールは各社と提携しておらず、承認も受けていません。
