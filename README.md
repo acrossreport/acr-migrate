@@ -1,6 +1,6 @@
 # ACR Migrate
 
-`acr-migrate.exe` converts report definition files into [ACR (Across Report Renderer)](https://acrossreport.com) design definitions (`<name>.template.json`). Windows (x64) only.
+`acr-migrate-windows-x64.exe` converts report definition files into [ACR (Across Report Renderer)](https://acrossreport.com) design definitions (`<name>.template.json`). Windows (x64) only.
 
 | Source | Extension |
 |---|---|
@@ -13,13 +13,13 @@
 
 ## Download
 
-Download `acr-migrate.exe` from [Releases](../../releases). No installation is required.
+Download `acr-migrate-windows-x64.exe` from [Releases](../../releases). No installation is required.
 
 ## Usage
 
 ```
-acr-migrate Report.rpx
-acr-migrate C:\reports -o C:\output
+acr-migrate-windows-x64 Report.rpx
+acr-migrate-windows-x64 C:\reports -o C:\output
 ```
 
 Give one or more files or folders. Each result is written next to its source, or into the folder given with `-o`. A `.template.json` file that is not an ACR definition is never overwritten. Messages are shown in Japanese.

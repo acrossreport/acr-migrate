@@ -3,7 +3,7 @@ ACR Migrate Software License
 Copyright (c) Across Systems Corporation. All rights reserved.
 
 This license governs the use of ACR Migrate ("the Software", comprising
-acr-migrate.exe) distributed in binary form through
+acr-migrate-windows-x64.exe) distributed in binary form through
 https://github.com/acrossreport/acr-migrate.
 
 1. Grant of Use
@@ -56,7 +56,7 @@ ACR Migrate ソフトウェア使用許諾
 Copyright (c) Across Systems Corporation. All rights reserved.
 
 本許諾は、https://github.com/acrossreport/acr-migrate で配布する
-ACR Migrate（acr-migrate.exe。以下「本ソフトウェア」）の
+ACR Migrate（acr-migrate-windows-x64.exe。以下「本ソフトウェア」）の
 バイナリの利用条件を定めるものです。
 
 1. 利用の許諾
