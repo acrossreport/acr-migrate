@@ -3,8 +3,15 @@ ACR Migrate Software License
 Copyright (c) Across Systems Corporation. All rights reserved.
 
 This license governs the use of ACR Migrate ("the Software", comprising
-acr-migrate-windows-x64.exe) distributed in binary form through
+the following programs) distributed in binary form through
 https://github.com/acrossreport/acr-migrate.
+
+   acr-migrate-windows-x64.exe
+   acr-migrate-windows-arm64.exe
+   acr-migrate-macos-x64
+   acr-migrate-macos-arm64
+   acr-migrate-linux-x64
+   acr-migrate-linux-arm64
 
 1. Grant of Use
    You may download, install, use, and redistribute the Software free of
@@ -41,11 +48,17 @@ https://github.com/acrossreport/acr-migrate.
    The Software is provided without support. Support may be provided
    separately upon request, under terms agreed on a case-by-case basis.
 
-Third-party component
-   The Software includes rpt-rs, used unmodified under the Mozilla Public
-   License 2.0 (https://mozilla.org/MPL/2.0/). Its source code is available at
+Third-party components
+   The Software includes third-party components. They are listed, with their
+   licenses, in THIRD-PARTY-NOTICES.txt, which is distributed with the
+   Software. Each component is under its own license, and Sections 2 and 3
+   above do not limit your rights in those components.
+
+   Among them is rpt-rs, originally written by Martin Srsen
+   (https://github.com/MrSrsen/rpt-rs), used unmodified under the Mozilla
+   Public License 2.0 (https://mozilla.org/MPL/2.0/). The source code of the
+   version used is available at
    https://github.com/blasvicco/rpt-rs (commit eb3ac94a128c67e4889b320fb55e735c75dcbbfd).
-   Sections 2 and 3 above do not limit your rights in that component.
 
 Contact: across.support@gmail.com
 
@@ -56,8 +69,15 @@ ACR Migrate ソフトウェア使用許諾
 Copyright (c) Across Systems Corporation. All rights reserved.
 
 本許諾は、https://github.com/acrossreport/acr-migrate で配布する
-ACR Migrate（acr-migrate-windows-x64.exe。以下「本ソフトウェア」）の
-バイナリの利用条件を定めるものです。
+ACR Migrate（下記の実行ファイル。以下「本ソフトウェア」）のバイナリの
+利用条件を定めるものです。
+
+   acr-migrate-windows-x64.exe
+   acr-migrate-windows-arm64.exe
+   acr-migrate-macos-x64
+   acr-migrate-macos-arm64
+   acr-migrate-linux-x64
+   acr-migrate-linux-arm64
 
 1. 利用の許諾
    本ソフトウェアは、個人・業務を問わず無償でダウンロード、インストール、
@@ -92,10 +112,17 @@ ACR Migrate（acr-migrate-windows-x64.exe。以下「本ソフトウェア」）
    個別にご相談ください。
 
 第三者の部品
-   本ソフトウェアは、rpt-rs を改変せずに Mozilla Public License 2.0
-   (https://mozilla.org/MPL/2.0/)の下で利用しています。ソースコードは
-   https://github.com/blasvicco/rpt-rs (commit eb3ac94a128c67e4889b320fb55e735c75dcbbfd) から入手できます。
-   上記 2 と 3 は、この部品についての利用者の権利を制限しません。
+   本ソフトウェアには第三者の部品が含まれています。部品とそのライセンスは、
+   本ソフトウェアに同梱する THIRD-PARTY-NOTICES.txt に記載しています。
+   各部品にはそれぞれのライセンスが適用され、上記 2 と 3 は、これらの部品に
+   ついての利用者の権利を制限しません。
+
+   そのうち rpt-rs は、Martin Srsen 氏が作成したもの
+   (https://github.com/MrSrsen/rpt-rs)で、改変せずに Mozilla Public License 2.0
+   (https://mozilla.org/MPL/2.0/)の下で利用しています。使用した版の
+   ソースコードは
+   https://github.com/blasvicco/rpt-rs (commit eb3ac94a128c67e4889b320fb55e735c75dcbbfd)
+   から入手できます。
 
 お問い合わせ：across.support@gmail.com
 
